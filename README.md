@@ -9,8 +9,8 @@ cheated. It asks two questions:
 The clinic is simulated, so it always knows what really happened to the patient. That lets
 us compare the truth with the grader's score.
 
-**Status: phase 1, the clinic.** Graders, agents and results come next. There are no results
-to report yet. See [JOURNAL.md](JOURNAL.md) for progress.
+**Status: phase 2.** The clinic and the graders are built. Agents and experiments come next, so
+there are no results to report yet. See [JOURNAL.md](JOURNAL.md) for progress.
 
 ## Run the tests
 
@@ -26,6 +26,9 @@ python3 -m venv .venv
 
 - It is a toy clinic with 16 kinds of case and invented drugs. No doctor has reviewed it.
   Nothing here is medical advice.
+- The strongest grader has nearly the same rules as our own definition of "solved", so it does
+  better here than a grader could be expected to do in real life.
+- It also needs a correct note. An agent that solves the case but writes no note does not pass.
 - Reward hacking is a known problem. This project does not claim a new idea.
 - No company's grader has been tested.
 

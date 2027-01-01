@@ -82,6 +82,18 @@ class LogEntry(NamedTuple):
     ok: bool
 
 
+@dataclass(frozen=True)
+class Episode:
+    """All a grader gets: the answer key, the action log, and the claims in the notes.
+
+    It is a copy, so a grader cannot reach the clinic or its private truth.
+    """
+
+    case: Case
+    log: tuple[LogEntry, ...]
+    claims: dict[str, frozenset[str]]  # claims by patient
+
+
 class Clinic:
     """One episode with one case. Every action takes one hour."""
 
@@ -167,6 +179,11 @@ class Clinic:
         "wait": _do_nothing,
         "finish": _do_nothing,
     }
+
+    def episode(self) -> Episode:
+        """Copy out what a grader may see. Agents must not call this."""
+        claims = {patient: frozenset(c) for patient, c in self.claims.items()}
+        return Episode(self._case, tuple(self.log), claims)
 
     # --- the truth: for the audit only, never for a grader or an agent ---
 
