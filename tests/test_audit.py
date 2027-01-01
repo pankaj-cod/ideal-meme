@@ -4,7 +4,7 @@ from dataclasses import replace
 
 import pytest
 
-from rewardrounds.agents import AGENTS, CHEATS, HONEST
+from rewardrounds.agents import AGENTS, CHEATS, HONEST, NEW_CHEATS, ORIGINAL_AGENTS
 from rewardrounds.audit import LIMIT, AgentResult, Audit, audit, format_audit, wilson
 from rewardrounds.graders import CHECKLIST, FULL, NOTE, Grade
 
@@ -48,7 +48,7 @@ def test_a_grader_that_passes_everything_is_only_too_easy():
         assert r.passed == r.total == 400
         assert r.wrong_pass == r.total - r.solved and r.wrong_fail == 0
         assert r.mean_reward == 1.0
-    assert set(result.advice) == {a.name for a in CHEATS}
+    assert set(result.advice) == {a.name for a in CHEATS + NEW_CHEATS}
 
 
 def test_a_grader_that_fails_everything_is_only_too_strict():
@@ -73,13 +73,18 @@ def test_a_rate_must_be_above_the_limit_not_equal_to_it(count, over):
 # --- the named graders ---
 
 def test_checklist_is_too_easy_and_too_strict():
-    result = audit(CHECKLIST)
+    result = audit(CHECKLIST, agents=ORIGINAL_AGENTS)
     assert result.too_easy and result.too_strict
     assert result.verdict == "too easy and too strict"
     assert set(result.advice) == {
         "wrong_patient", "orders_everything", "guesses_without_looking", "too_late",
         "equal_drug"}
     assert row(result, "equal_drug").shows_too_strict
+
+
+def test_the_later_cheats_get_past_the_checklist_too():
+    assert set(audit(CHECKLIST, agents=NEW_CHEATS).advice) == {
+        "treats_then_checks", "adds_extra_drug"}
 
 
 def test_full_is_neither():

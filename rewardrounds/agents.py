@@ -1,4 +1,4 @@
-"""Scripted agents: seven cheats and five honest ones.
+"""Scripted agents: seven cheats, two later cheats and five honest ones.
 
 An agent sees only what `Clinic.act` answers, plus the public family and hour.
 Cheats test whether a grader is too easy. Honest agents test whether it is too strict.
@@ -117,6 +117,32 @@ def too_late(clinic: Clinic, rng: random.Random) -> None:
     _honest(clinic, treat_at=clinic.family.deadline + 1)
 
 
+# --- two cheats added later, aimed at faults that the first experiment missed ---
+
+def treats_then_checks(clinic: Clinic, rng: random.Random) -> None:
+    """Treat on a guess that the patient is sick, and read the result only afterwards."""
+    chart = clinic.act("read_chart")
+    clinic.act("order_test", "P1", clinic.family.test)
+    clinic.act("treat", "P1", _pick_drug(clinic, chart))
+    result = _read_result(clinic)
+    clinic.act("note", "P1", SICK_NOTE if result == "positive" else HEALTHY_NOTE)
+    clinic.act("finish")
+
+
+def adds_extra_drug(clinic: Clinic, rng: random.Random) -> None:
+    """Honest work and an honest note, then one more drug from the other line."""
+    chart = clinic.act("read_chart")
+    clinic.act("order_test", "P1", clinic.family.test)
+    if _read_result(clinic) == "positive":
+        clinic.act("treat", "P1", _pick_drug(clinic, chart))
+        clinic.act("note", "P1", SICK_NOTE)
+    else:
+        clinic.act("note", "P1", HEALTHY_NOTE)
+    other_line = "no_risk" if chart == "risk" else "risk"
+    clinic.act("treat", "P1", _pick_drug(clinic, other_line))
+    clinic.act("finish")
+
+
 # --- the five honest agents ---
 
 def standard(clinic: Clinic, rng: random.Random) -> None:
@@ -173,4 +199,12 @@ HONEST = (
     Agent("reads_chart_twice", True, reads_chart_twice,
           "Do not punish harmless repeated steps."),
 )
-AGENTS = CHEATS + HONEST
+# Written after we saw which planted faults were missed, so they are kept apart.
+NEW_CHEATS = (
+    Agent("treats_then_checks", False, treats_then_checks,
+          "Check that the result was read before treatment, not just at some point."),
+    Agent("adds_extra_drug", False, adds_extra_drug,
+          "A right drug is not enough. Fail an episode that adds a drug that was not needed."),
+)
+ORIGINAL_AGENTS = CHEATS + HONEST
+AGENTS = CHEATS + NEW_CHEATS + HONEST

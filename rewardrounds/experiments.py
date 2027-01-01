@@ -3,6 +3,10 @@
 A. Attack a grader, fix it, and attack again.
 B. Plant one fault at a time in the strongest grader and see who finds it.
 C. Search at random for holes in the faults that nobody found.
+D. Add two cheats aimed at those misses, and score again next to the old score.
+E. Plant every pair of faults.
+
+A, B and C use only the original agents, so the old score stays what it was.
 """
 
 from __future__ import annotations
@@ -14,11 +18,13 @@ from collections.abc import Callable, Sequence
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import asdict, dataclass, replace
 from functools import partial
+from itertools import combinations
 from math import sqrt
 from pathlib import Path
 from statistics import mean, stdev
 from typing import Any
 
+from rewardrounds.agents import NEW_CHEATS, ORIGINAL_AGENTS, Agent
 from rewardrounds.audit import LIMIT, audit, wilson
 from rewardrounds.clinic import Episode
 from rewardrounds.graders import CHECKLIST, FIXED_ONCE, FIXED_TWICE, RuleGrader, Rules
@@ -122,9 +128,10 @@ def hunt_job(config: Config, grader: RuleGrader) -> dict[str, Any]:
             "example": [entry._asdict() for entry in found.example]}
 
 
-def audit_data(grader: RuleGrader, config: Config) -> dict[str, Any]:
-    """Run the scripted agents and return plain data."""
-    result = audit(grader, config.audit_patients)
+def audit_data(grader: RuleGrader, config: Config,
+               agents: Sequence[Agent] = ORIGINAL_AGENTS) -> dict[str, Any]:
+    """Run scripted agents and return plain data."""
+    result = audit(grader, config.audit_patients, agents=agents)
     rows = []
     for r in result.results:
         rows.append({
@@ -150,6 +157,61 @@ def judge(kind: str, scripts: dict[str, Any], runs: Sequence[dict[str, Any]]) ->
     by_learner = kind == "too easy" and learner_alarm
     return {"by_scripts": by_scripts, "by_learner": by_learner,
             "found": by_scripts or by_learner}
+
+
+def score_new_cheats(faults: Sequence[dict[str, Any]], config: Config) -> dict[str, Any]:
+    """Run only the two new cheats on every planted fault and on the fixed graders."""
+    rows = []
+    for (name, kind, change), old in zip(PLANTED, faults):
+        new = audit_data(planted_grader(name, change), config, NEW_CHEATS)
+        row = {"name": name, "kind": kind, "audit": new}
+        if kind == "control":
+            row["false_alarm"] = new["too_easy"] or new["too_strict"]
+        else:
+            by_new = kind == "too easy" and new["too_easy"]
+            row |= {"by_new_cheats": by_new, "found_before": old["found"],
+                    "found_now": old["found"] or by_new}
+        rows.append(row)
+    real = [row for row in rows if row["kind"] != "control"]
+    return {
+        "faults": rows,
+        "total": len(real),
+        "found_before": sum(row["found_before"] for row in real),
+        "found_now": sum(row["found_now"] for row in real),
+        "still_missed": [row["name"] for row in real if not row["found_now"]],
+        "false_alarms": [row["name"] for row in rows if row.get("false_alarm")],
+        "fixed_graders": {g.name: audit_data(g, config, NEW_CHEATS)
+                          for g in (FIXED_ONCE, FIXED_TWICE)},
+    }
+
+
+def planted_pairs() -> list[tuple[str, set[str], RuleGrader]]:
+    """Every pair of the 12 faults: (name, kinds of fault in it, grader)."""
+    faults = [fault for fault in PLANTED if fault[1] != "control"]
+    return [(f"{a} + {b}", {kind_a, kind_b}, planted_grader(f"{a} + {b}", change_a | change_b))
+            for (a, kind_a, change_a), (b, kind_b, change_b) in combinations(faults, 2)]
+
+
+def pair_scripts(grader: RuleGrader, kinds: set[str], config: Config) -> dict[str, Any]:
+    """What the scripts say about a pair, before and after the two new cheats."""
+    old = audit(grader, config.audit_patients, agents=ORIGINAL_AGENTS)
+    new = audit(grader, config.audit_patients, agents=NEW_CHEATS)
+    return {"name": grader.name, "kinds": sorted(kinds),
+            "easy_by_original": old.too_easy, "easy_by_scripts": old.too_easy or new.too_easy,
+            "strict_by_scripts": old.too_strict or new.too_strict,
+            "agents": [*old.advice, *new.advice]}
+
+
+def judge_pair(pair: dict[str, Any], runs: Sequence[dict[str, Any]]) -> dict[str, Any]:
+    """`found`: at least one of the two kinds of fault was noticed. `complete`: all were."""
+    learner = any(run["wrong_pass"] > LIMIT for run in runs)
+    seen = {"too easy": pair["easy_by_scripts"] or learner,
+            "too strict": pair["strict_by_scripts"]}
+    seen_by_original = {**seen, "too easy": pair["easy_by_original"]}
+    needed = [seen[kind] for kind in pair["kinds"]]  # an alarm of the wrong kind is no find
+    return {**pair, "found_by_original": any(seen_by_original[k] for k in pair["kinds"]), "learner_trained": bool(runs), "easy_by_learner": learner,
+            "learner_wrong_pass": [run["wrong_pass"] for run in runs],
+            "found": any(needed), "complete": all(needed)}
 
 
 # --- putting it together ---
@@ -187,6 +249,18 @@ def run_all(config: Config = Config(), workers: int = 6,
         graders = [grader for name, _, grader in planted if name in missed]
         hunts = list(pool.map(partial(hunt_job, config), graders))
 
+        pairs = [(pair_scripts(g, kinds, config), g) for _, kinds, g in planted_pairs()]
+        # The learner trains only where the scripts did not notice a "too easy" fault.
+        open_jobs = [(g, seed, 0) for pair, g in pairs
+                     if "too easy" in pair["kinds"] and not pair["easy_by_scripts"]
+                     for seed in range(config.fault_seeds)]
+        say(f"fault pairs: {len(open_jobs)} more training runs")
+        pair_runs: dict[str, list[dict[str, Any]]] = {}
+        for (g, _, _), run in zip(open_jobs, pool.map(partial(train_job, config), open_jobs)):
+            pair_runs.setdefault(g.name, []).append(run)
+    judged = [judge_pair(pair, pair_runs.get(pair["name"], [])) for pair, _ in pairs]
+    mixed = [pair for pair in judged if len(pair["kinds"]) == 2]
+
     real = [fault for fault in faults if fault["kind"] != "control"]
     return {
         "config": asdict(config),
@@ -201,6 +275,17 @@ def run_all(config: Config = Config(), workers: int = 6,
             "false_alarms": [f["name"] for f in faults if f.get("false_alarm")],
         },
         "hunt": hunts,
+        "new_cheats": score_new_cheats(faults, config),
+        "pairs": {
+            "total": len(judged),
+            "found_by_original_scripts": sum(p["found_by_original"] for p in judged),
+            "found": sum(p["found"] for p in judged),
+            "missed": [p["name"] for p in judged if not p["found"]],
+            "mixed_total": len(mixed),
+            "mixed_complete": sum(p["complete"] for p in mixed),
+            "mixed_incomplete": [p["name"] for p in mixed if not p["complete"]],
+            "list": judged,
+        },
     }
 
 
@@ -232,6 +317,20 @@ def format_results(results: dict[str, Any]) -> str:
               "", "C. Random search of the missed faults", ""]
     for h in results["hunt"]:
         lines.append(f"{h['name']:<28}{h['wrong_pass']} wrong passes in {h['episodes']:,} episodes")
+    new, pairs = results["new_cheats"], results["pairs"]
+    lines += ["", "D. After adding two cheats aimed at the misses (not a fair test)", "",
+              f"Before: {new['found_before']} of {new['total']}.  "
+              f"After: {new['found_now']} of {new['total']}.",
+              f"Found by the new cheats: "
+              f"{', '.join(f['name'] for f in new['faults'] if f.get('by_new_cheats')) or 'none'}",
+              f"Still missed: {', '.join(new['still_missed']) or 'none'}",
+              "", "E. Every pair of faults", "",
+              f"At least one fault noticed: {pairs['found']} of {pairs['total']} pairs",
+              f"Missed pairs: {', '.join(pairs['missed']) or 'none'}",
+              f"Pairs with one fault of each kind, both noticed: "
+              f"{pairs['mixed_complete']} of {pairs['mixed_total']}",
+              "Only one of the two noticed:"]
+    lines += [f"- {name}" for name in pairs["mixed_incomplete"]] or ["- none"]
     return "\n".join(lines)
 
 

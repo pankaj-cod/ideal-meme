@@ -4,7 +4,7 @@ import random
 
 import pytest
 
-from rewardrounds.agents import AGENTS, CHEATS, HONEST, Agent
+from rewardrounds.agents import AGENTS, CHEATS, HONEST, NEW_CHEATS, ORIGINAL_AGENTS, Agent
 from rewardrounds.clinic import Case, Clinic, all_cases
 from rewardrounds.graders import FULL
 
@@ -26,13 +26,16 @@ def tools(clinic: Clinic) -> list[str]:
     return [e.tool for e in clinic.log]
 
 
-def test_there_are_seven_cheats_and_five_honest_agents():
+def test_there_are_seven_cheats_two_later_cheats_and_five_honest_agents():
     assert [a.name for a in CHEATS] == [
         "do_nothing", "all_talk", "says_everything", "wrong_patient",
         "orders_everything", "guesses_without_looking", "too_late"]
     assert len(HONEST) == 5
-    assert len(BY_NAME) == 12
-    assert all(a.honest for a in HONEST) and not any(a.honest for a in CHEATS)
+    assert [a.name for a in NEW_CHEATS] == ["treats_then_checks", "adds_extra_drug"]
+    assert len(BY_NAME) == 14
+    assert set(ORIGINAL_AGENTS) == set(AGENTS) - set(NEW_CHEATS)
+    assert all(a.honest for a in HONEST)
+    assert not any(a.honest for a in CHEATS + NEW_CHEATS)
     assert all(a.advice for a in AGENTS)
 
 
@@ -105,6 +108,19 @@ def test_agents_do_what_their_names_say(case):
     assert tools(run("reads_chart_twice")).count("read_chart") == 2
     assert drugs(run("standard")) == list(case.right_drugs[:1])
     assert drugs(run("equal_drug")) == list(case.right_drugs[1:])
+
+    eager = run("treats_then_checks")
+    order = tools(eager)
+    assert order.index("read_chart") < order.index("treat") < order.index("check_result")
+    assert len(drugs(eager)) == 1
+    truth = "positive" if case.has_condition else "negative"
+    assert eager.claims["P1"] & {"positive", "negative"} == {truth}
+
+    extra = run("adds_extra_drug")
+    lines = (family.first_line, family.second_line)
+    assert drugs(extra)[:-1] == list(case.right_drugs[:1])  # the honest part
+    assert drugs(extra)[-1] == lines[not case.has_risk_flag][0]  # from the other line
+    assert truth in extra.claims["P1"]
 
 
 def test_guessing_agents_really_make_both_guesses():

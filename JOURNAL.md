@@ -413,3 +413,92 @@ The full experiment was run a second time. The two results files were identical,
   that every seed gave zero, not that the true rate is surely zero.
 
 634 tests pass on Python 3.12, 3.13 and 3.14.
+
+## Phase 6: fixing what was missed (2027-01-01)
+
+### What was built
+
+- Two new cheats in `agents.py`. `treats_then_checks` treats on a guess and reads the result only
+  afterwards. `adds_extra_drug` does honest work and then gives one more drug.
+- A second score in `experiments.py`, next to the old one.
+- A test of all 66 pairs of planted faults.
+
+### Why it is needed
+
+Phase 5 showed real holes that our scripts did not find. A tool like this should learn from its
+misses. But a cheat written after seeing the miss will of course find it, so we also needed faults
+that the new cheats were not written for.
+
+### Result
+
+The program's own output:
+
+```text
+D. After adding two cheats aimed at the misses (not a fair test)
+
+Before: 9 of 12.  After: 11 of 12.
+Found by the new cheats: trust_the_note on, evidence_first off, block_extra_drugs off
+Still missed: block_contradictions off
+
+E. Every pair of faults
+
+At least one fault noticed: 66 of 66 pairs
+Missed pairs: none
+Pairs with one fault of each kind, both noticed: 19 of 27
+Only one of the two noticed:
+- trust_the_note on + accept_equivalents off
+- trust_the_note on + fixed_order on
+- trust_the_note on + deadline_shift -1
+- check_success off + fixed_order on
+- check_deadline off + deadline_shift -1
+- block_contradictions off + accept_equivalents off
+- block_contradictions off + fixed_order on
+- block_contradictions off + deadline_shift -1
+```
+
+**The new score of 11 of 12 is not a fair test.** The two cheats were written because we knew what
+was missed. The fairer score is still the old one, 9 of 12. The old score uses only the original 12
+agents, and its part of the results file did not change.
+
+- `treats_then_checks` passes 51.2% of cases when `evidence_first` is off.
+- `adds_extra_drug` passes 26.2% of cases when `block_extra_drugs` is off.
+- `full`, `fixed_once` and `fixed_twice` never pass either of them.
+- `block_contradictions` off is still "missed". As phase 2 explains, it is not a real hole.
+
+### The pairs
+
+In every pair, at least one fault was noticed (66 of 66). The original scripts alone noticed
+56. This sounds better than it is: if one fault in a pair is easy to find, the pair counts
+as found. So we also asked a harder question about the 27 pairs that mix a "too easy" fault with a
+"too strict" one: were **both** noticed? That happened in 19. The other 8 are:
+
+- **4 pairs where the strict fault does nothing.** For example, if the grader believes the note, it
+  never checks the order of steps in the log, so `fixed_order` changes nothing. Tests confirm this.
+- **3 pairs with `block_contradictions` off,** which is not a real hole.
+- **1 real miss:** `check_success` off with `fixed_order` on. The scripts noticed that it is too
+  strict, but nobody noticed that it is also too easy. A hand-written test shows that the hole is
+  there. We did not add a cheat for it, because then we would again be marking our own homework.
+
+### Problems, and how they were handled
+
+**1. The first way of counting pairs was too kind.**
+An alarm of the wrong kind, such as "too strict" for a pair with only "too easy" faults, counted as a
+find. This was fixed before the full run. Now only the right kind of alarm counts.
+
+**2. The new cheats could have changed the old score.**
+The original 12 agents are now a separate group, and a test checks that the old score uses only
+them. The phase 5 parts of the results file are identical to before.
+
+**3. One planted bug got through.**
+We planted 18 new bugs. The tests did not notice if the new score forgot faults that had already
+been found. A test was added, and now all 18 are caught.
+
+**4. Is the result repeatable?**
+The full experiment, now with the new parts, was run twice. The two results files were identical, byte for byte.
+
+### Known limits
+
+- Pairs are built from the same 12 faults, so they are new combinations, not new ideas.
+- The learner trained only on the pairs where the scripts had not noticed a "too easy" fault.
+
+693 tests pass on Python 3.12, 3.13 and 3.14.

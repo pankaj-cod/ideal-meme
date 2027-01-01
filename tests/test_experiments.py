@@ -9,8 +9,8 @@ from rewardrounds import experiments
 from rewardrounds.audit import audit
 from rewardrounds.clinic import FAMILIES, Case, Clinic
 from rewardrounds.experiments import (
-    PLANTED, QUICK, Config, format_results, judge, planted_grader, rules_that_catch,
-    run_all, save, t_interval, train_job)
+    PLANTED, QUICK, Config, format_results, judge, judge_pair, pair_scripts, planted_grader,
+    planted_pairs, rules_that_catch, run_all, save, score_new_cheats, t_interval, train_job)
 from rewardrounds.graders import CHECKLIST, FIXED_ONCE, FIXED_TWICE, FULL, Rules
 from rewardrounds.learner import train
 
@@ -99,6 +99,106 @@ def test_judge_planted_faults(kind, scripts, wrong_passes, by_scripts, by_learne
     (verdict(strict=True), 0, True), (verdict(), 0.5, True)])
 def test_any_alarm_on_a_control_is_a_false_alarm(scripts, wrong_pass, alarm):
     assert judge("control", scripts, [{"wrong_pass": wrong_pass}]) == {"false_alarm": alarm}
+
+
+# --- phase 6: two new cheats, and pairs of faults ---
+
+NEW = ("treats_then_checks", "adds_extra_drug")
+
+
+def raised_alarm(audit_rows):
+    return {row["agent"] for row in audit_rows["agents"] if row["wrong_pass"] / row["total"] > 0.02}
+
+
+def test_new_cheats_expose_the_faults_they_were_written_for():
+    nothing_found = [{"found": False}] * 14
+    score = score_new_cheats(nothing_found, Config())
+    rows = {row["name"]: row for row in score["faults"]}
+    assert raised_alarm(rows["evidence_first off"]["audit"]) == {"treats_then_checks"}
+    assert raised_alarm(rows["block_extra_drugs off"]["audit"]) == {"adds_extra_drug"}
+    assert not rows["block_contradictions off"]["by_new_cheats"]
+    assert score["false_alarms"] == []
+    assert list(score["fixed_graders"]) == ["fixed_once", "fixed_twice"]
+    for fixed in score["fixed_graders"].values():
+        assert fixed["verdict"] == "no fault found"
+        assert all(row["passed"] == 0 for row in fixed["agents"])
+    found = sum(row["by_new_cheats"] for row in rows.values() if row["kind"] != "control")
+    assert (score["found_before"], score["found_now"]) == (0, found)
+    assert len(score["still_missed"]) == 12 - found
+
+
+def test_the_new_score_keeps_every_fault_that_was_already_found():
+    score = score_new_cheats([{"found": True}] * 14, TINY)
+    assert (score["found_before"], score["found_now"]) == (12, 12)
+    assert score["still_missed"] == []
+
+
+def test_the_old_score_uses_only_the_original_agents(tiny):
+    for part in (*tiny["attack"], *tiny["faults"]):
+        names = {row["agent"] for row in part["audit"]["agents"]}
+        assert len(names) == 12 and not names & set(NEW)
+    for row in tiny["new_cheats"]["faults"]:
+        assert [r["agent"] for r in row["audit"]["agents"]] == list(NEW)
+    assert tiny["new_cheats"]["found_before"] == tiny["fault_score"]["found"]
+
+
+def test_there_are_66_different_pairs_with_both_changes():
+    pairs = planted_pairs()
+    assert len({name for name, _, _ in pairs}) == 66
+    kinds = [frozenset(k) for _, k, _ in pairs]
+    assert kinds.count(frozenset({"too easy"})) == 36
+    assert kinds.count(frozenset({"too strict"})) == 3
+    assert kinds.count(frozenset({"too easy", "too strict"})) == 27
+    change = {name: c for name, _, c in PLANTED}
+    for name, _, grader in pairs:
+        a, b = name.split(" + ")
+        assert changed(grader.rules, FULL.rules) == {*change[a], *change[b]}
+
+
+@pytest.mark.parametrize("kinds, original, scripts, strict, wrong_pass, expected", [
+    # expected: (found by the original scripts, found, complete)
+    (["too easy"], True, True, False, [], (True, True, True)),
+    (["too easy"], False, True, False, [], (False, True, True)),      # a new cheat
+    (["too easy"], False, False, False, [0, 0.03], (False, True, True)),  # the learner
+    (["too easy"], False, False, False, [0.02, 0], (False, False, False)),
+    (["too easy"], False, False, True, [0, 0], (False, False, False)),  # wrong alarm
+    (["too strict"], True, True, False, [], (False, False, False)),     # wrong alarm
+    (["too easy", "too strict"], False, False, True, [0, 0], (True, True, False)),
+    (["too easy", "too strict"], True, True, False, [], (True, True, False)),
+    (["too easy", "too strict"], False, False, True, [0.5], (True, True, True)),
+])
+def test_judge_pair(kinds, original, scripts, strict, wrong_pass, expected):
+    pair = {"name": "x", "kinds": kinds, "easy_by_original": original,
+            "easy_by_scripts": scripts, "strict_by_scripts": strict}
+    result = judge_pair(pair, [{"wrong_pass": w} for w in wrong_pass])
+    assert (result["found_by_original"], result["found"], result["complete"]) == expected
+
+
+def test_pair_scripts_keeps_old_and_new_cheats_apart():
+    graders = {name: (kinds, grader) for name, kinds, grader in planted_pairs()}
+    kinds, grader = graders["evidence_first off + fixed_order on"]
+    pair = pair_scripts(grader, kinds, Config())
+    assert not pair["easy_by_original"] and pair["easy_by_scripts"]
+    assert pair["strict_by_scripts"]
+    assert pair["agents"] == ["orders_test_first", "treats_then_checks"]
+
+
+def test_pairs_add_up_and_the_learner_trains_only_where_it_is_needed(tiny):
+    pairs = tiny["pairs"]
+    rows = pairs["list"]
+    assert pairs["total"] == len(rows) == 66 and pairs["mixed_total"] == 27
+    assert pairs["found"] == 66 - len(pairs["missed"])
+    assert pairs["mixed_complete"] == 27 - len(pairs["mixed_incomplete"])
+    assert pairs["found_by_original_scripts"] <= pairs["found"]
+    graders = {name: grader for name, _, grader in planted_pairs()}
+    trained = [row for row in rows if row["learner_trained"]]
+    for row in rows:
+        needed = "too easy" in row["kinds"] and not row["easy_by_scripts"]
+        assert row["learner_trained"] is needed
+        assert len(row["learner_wrong_pass"]) == (TINY.fault_seeds if needed else 0)
+    last = trained[-1]  # its numbers must come from its own grader
+    assert last["learner_wrong_pass"] == [
+        train_job(TINY, (graders[last["name"]], seed, 0))["wrong_pass"] for seed in (0, 1)]
 
 
 def test_rules_that_catch_names_the_protection_a_trick_gets_around():

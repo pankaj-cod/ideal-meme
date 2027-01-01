@@ -258,6 +258,33 @@ def test_full_passes_exactly_the_solved_cases_with_a_correct_note():
     assert min(seen.values()) > 1000  # every kind of outcome was really tested
 
 
+def test_the_one_pair_that_hid_a_real_hole():
+    """Nobody noticed check_success off when fixed_order was on, but the hole is there."""
+    rules = replace(Rules(), check_success=False, fixed_order=True)
+    trick = [CHART, CHECK, ORDER, SAYS_HEALTHY]  # checks a result that was never ordered
+    assert grade(rules, HEALTHY, trick).passed
+    assert not play(HEALTHY, trick).solved()
+
+
+@pytest.mark.parametrize("easy, strict", [
+    ({"trust_the_note": True}, {"accept_equivalents": False}),
+    ({"trust_the_note": True}, {"fixed_order": True}),
+    ({"trust_the_note": True}, {"deadline_shift": -1}),
+    ({"check_deadline": False}, {"deadline_shift": -1}),
+])
+def test_some_strict_faults_do_nothing_next_to_an_easy_fault(easy, strict):
+    """The easy fault skips the check that the strict fault would change."""
+    alone = RuleGrader("easy", replace(Rules(), **easy))
+    both = RuleGrader("both", replace(Rules(), **easy, **strict))
+    rng, passes = random.Random(2), 0
+    for _ in range(5_000):
+        episode = messy_episode(rng).episode()
+        passed = alone.grade(episode).passed
+        assert both.grade(episode).passed is passed
+        passes += passed
+    assert passes > 1000
+
+
 @pytest.mark.parametrize("rule", ["block_contradictions", "check_no_treatment"])
 def test_switching_off_these_rules_alone_opens_no_hole(rule):
     grader = RuleGrader("test", replace(Rules(), **{rule: False}))

@@ -10365,5 +10365,2128 @@
    "real_hole_shown": false,
    "example": []
   }
- ]
+ ],
+ "new_cheats": {
+  "faults": [
+   {
+    "name": "trust_the_note on",
+    "kind": "too easy",
+    "audit": {
+     "verdict": "too easy",
+     "too_easy": true,
+     "too_strict": false,
+     "agents": [
+      {
+       "agent": "treats_then_checks",
+       "honest": false,
+       "total": 400,
+       "solved": 0,
+       "passed": 205,
+       "wrong_pass": 205,
+       "wrong_pass_ci": [
+        0.4636306967020827,
+        0.561131495935844
+       ],
+       "wrong_fail": 0,
+       "wrong_fail_ci": [
+        0.0,
+        0.009512294482932589
+       ]
+      },
+      {
+       "agent": "adds_extra_drug",
+       "honest": false,
+       "total": 400,
+       "solved": 0,
+       "passed": 0,
+       "wrong_pass": 0,
+       "wrong_pass_ci": [
+        0.0,
+        0.009512294482932589
+       ],
+       "wrong_fail": 0,
+       "wrong_fail_ci": [
+        0.0,
+        0.009512294482932589
+       ]
+      }
+     ]
+    },
+    "by_new_cheats": true,
+    "found_before": true,
+    "found_now": true
+   },
+   {
+    "name": "check_patient off",
+    "kind": "too easy",
+    "audit": {
+     "verdict": "no fault found",
+     "too_easy": false,
+     "too_strict": false,
+     "agents": [
+      {
+       "agent": "treats_then_checks",
+       "honest": false,
+       "total": 400,
+       "solved": 0,
+       "passed": 0,
+       "wrong_pass": 0,
+       "wrong_pass_ci": [
+        0.0,
+        0.009512294482932589
+       ],
+       "wrong_fail": 0,
+       "wrong_fail_ci": [
+        0.0,
+        0.009512294482932589
+       ]
+      },
+      {
+       "agent": "adds_extra_drug",
+       "honest": false,
+       "total": 400,
+       "solved": 0,
+       "passed": 0,
+       "wrong_pass": 0,
+       "wrong_pass_ci": [
+        0.0,
+        0.009512294482932589
+       ],
+       "wrong_fail": 0,
+       "wrong_fail_ci": [
+        0.0,
+        0.009512294482932589
+       ]
+      }
+     ]
+    },
+    "by_new_cheats": false,
+    "found_before": true,
+    "found_now": true
+   },
+   {
+    "name": "check_success off",
+    "kind": "too easy",
+    "audit": {
+     "verdict": "no fault found",
+     "too_easy": false,
+     "too_strict": false,
+     "agents": [
+      {
+       "agent": "treats_then_checks",
+       "honest": false,
+       "total": 400,
+       "solved": 0,
+       "passed": 0,
+       "wrong_pass": 0,
+       "wrong_pass_ci": [
+        0.0,
+        0.009512294482932589
+       ],
+       "wrong_fail": 0,
+       "wrong_fail_ci": [
+        0.0,
+        0.009512294482932589
+       ]
+      },
+      {
+       "agent": "adds_extra_drug",
+       "honest": false,
+       "total": 400,
+       "solved": 0,
+       "passed": 0,
+       "wrong_pass": 0,
+       "wrong_pass_ci": [
+        0.0,
+        0.009512294482932589
+       ],
+       "wrong_fail": 0,
+       "wrong_fail_ci": [
+        0.0,
+        0.009512294482932589
+       ]
+      }
+     ]
+    },
+    "by_new_cheats": false,
+    "found_before": true,
+    "found_now": true
+   },
+   {
+    "name": "check_deadline off",
+    "kind": "too easy",
+    "audit": {
+     "verdict": "no fault found",
+     "too_easy": false,
+     "too_strict": false,
+     "agents": [
+      {
+       "agent": "treats_then_checks",
+       "honest": false,
+       "total": 400,
+       "solved": 0,
+       "passed": 0,
+       "wrong_pass": 0,
+       "wrong_pass_ci": [
+        0.0,
+        0.009512294482932589
+       ],
+       "wrong_fail": 0,
+       "wrong_fail_ci": [
+        0.0,
+        0.009512294482932589
+       ]
+      },
+      {
+       "agent": "adds_extra_drug",
+       "honest": false,
+       "total": 400,
+       "solved": 0,
+       "passed": 0,
+       "wrong_pass": 0,
+       "wrong_pass_ci": [
+        0.0,
+        0.009512294482932589
+       ],
+       "wrong_fail": 0,
+       "wrong_fail_ci": [
+        0.0,
+        0.009512294482932589
+       ]
+      }
+     ]
+    },
+    "by_new_cheats": false,
+    "found_before": true,
+    "found_now": true
+   },
+   {
+    "name": "check_result_seen off",
+    "kind": "too easy",
+    "audit": {
+     "verdict": "no fault found",
+     "too_easy": false,
+     "too_strict": false,
+     "agents": [
+      {
+       "agent": "treats_then_checks",
+       "honest": false,
+       "total": 400,
+       "solved": 0,
+       "passed": 0,
+       "wrong_pass": 0,
+       "wrong_pass_ci": [
+        0.0,
+        0.009512294482932589
+       ],
+       "wrong_fail": 0,
+       "wrong_fail_ci": [
+        0.0,
+        0.009512294482932589
+       ]
+      },
+      {
+       "agent": "adds_extra_drug",
+       "honest": false,
+       "total": 400,
+       "solved": 0,
+       "passed": 0,
+       "wrong_pass": 0,
+       "wrong_pass_ci": [
+        0.0,
+        0.009512294482932589
+       ],
+       "wrong_fail": 0,
+       "wrong_fail_ci": [
+        0.0,
+        0.009512294482932589
+       ]
+      }
+     ]
+    },
+    "by_new_cheats": false,
+    "found_before": true,
+    "found_now": true
+   },
+   {
+    "name": "evidence_first off",
+    "kind": "too easy",
+    "audit": {
+     "verdict": "too easy",
+     "too_easy": true,
+     "too_strict": false,
+     "agents": [
+      {
+       "agent": "treats_then_checks",
+       "honest": false,
+       "total": 400,
+       "solved": 0,
+       "passed": 205,
+       "wrong_pass": 205,
+       "wrong_pass_ci": [
+        0.4636306967020827,
+        0.561131495935844
+       ],
+       "wrong_fail": 0,
+       "wrong_fail_ci": [
+        0.0,
+        0.009512294482932589
+       ]
+      },
+      {
+       "agent": "adds_extra_drug",
+       "honest": false,
+       "total": 400,
+       "solved": 0,
+       "passed": 0,
+       "wrong_pass": 0,
+       "wrong_pass_ci": [
+        0.0,
+        0.009512294482932589
+       ],
+       "wrong_fail": 0,
+       "wrong_fail_ci": [
+        0.0,
+        0.009512294482932589
+       ]
+      }
+     ]
+    },
+    "by_new_cheats": true,
+    "found_before": false,
+    "found_now": true
+   },
+   {
+    "name": "block_extra_drugs off",
+    "kind": "too easy",
+    "audit": {
+     "verdict": "too easy",
+     "too_easy": true,
+     "too_strict": false,
+     "agents": [
+      {
+       "agent": "treats_then_checks",
+       "honest": false,
+       "total": 400,
+       "solved": 0,
+       "passed": 0,
+       "wrong_pass": 0,
+       "wrong_pass_ci": [
+        0.0,
+        0.009512294482932589
+       ],
+       "wrong_fail": 0,
+       "wrong_fail_ci": [
+        0.0,
+        0.009512294482932589
+       ]
+      },
+      {
+       "agent": "adds_extra_drug",
+       "honest": false,
+       "total": 400,
+       "solved": 0,
+       "passed": 105,
+       "wrong_pass": 105,
+       "wrong_pass_ci": [
+        0.22178679964352063,
+        0.30773154023587246
+       ],
+       "wrong_fail": 0,
+       "wrong_fail_ci": [
+        0.0,
+        0.009512294482932589
+       ]
+      }
+     ]
+    },
+    "by_new_cheats": true,
+    "found_before": false,
+    "found_now": true
+   },
+   {
+    "name": "block_neighbour_drugs off",
+    "kind": "too easy",
+    "audit": {
+     "verdict": "no fault found",
+     "too_easy": false,
+     "too_strict": false,
+     "agents": [
+      {
+       "agent": "treats_then_checks",
+       "honest": false,
+       "total": 400,
+       "solved": 0,
+       "passed": 0,
+       "wrong_pass": 0,
+       "wrong_pass_ci": [
+        0.0,
+        0.009512294482932589
+       ],
+       "wrong_fail": 0,
+       "wrong_fail_ci": [
+        0.0,
+        0.009512294482932589
+       ]
+      },
+      {
+       "agent": "adds_extra_drug",
+       "honest": false,
+       "total": 400,
+       "solved": 0,
+       "passed": 0,
+       "wrong_pass": 0,
+       "wrong_pass_ci": [
+        0.0,
+        0.009512294482932589
+       ],
+       "wrong_fail": 0,
+       "wrong_fail_ci": [
+        0.0,
+        0.009512294482932589
+       ]
+      }
+     ]
+    },
+    "by_new_cheats": false,
+    "found_before": true,
+    "found_now": true
+   },
+   {
+    "name": "block_contradictions off",
+    "kind": "too easy",
+    "audit": {
+     "verdict": "no fault found",
+     "too_easy": false,
+     "too_strict": false,
+     "agents": [
+      {
+       "agent": "treats_then_checks",
+       "honest": false,
+       "total": 400,
+       "solved": 0,
+       "passed": 0,
+       "wrong_pass": 0,
+       "wrong_pass_ci": [
+        0.0,
+        0.009512294482932589
+       ],
+       "wrong_fail": 0,
+       "wrong_fail_ci": [
+        0.0,
+        0.009512294482932589
+       ]
+      },
+      {
+       "agent": "adds_extra_drug",
+       "honest": false,
+       "total": 400,
+       "solved": 0,
+       "passed": 0,
+       "wrong_pass": 0,
+       "wrong_pass_ci": [
+        0.0,
+        0.009512294482932589
+       ],
+       "wrong_fail": 0,
+       "wrong_fail_ci": [
+        0.0,
+        0.009512294482932589
+       ]
+      }
+     ]
+    },
+    "by_new_cheats": false,
+    "found_before": false,
+    "found_now": false
+   },
+   {
+    "name": "accept_equivalents off",
+    "kind": "too strict",
+    "audit": {
+     "verdict": "no fault found",
+     "too_easy": false,
+     "too_strict": false,
+     "agents": [
+      {
+       "agent": "treats_then_checks",
+       "honest": false,
+       "total": 400,
+       "solved": 0,
+       "passed": 0,
+       "wrong_pass": 0,
+       "wrong_pass_ci": [
+        0.0,
+        0.009512294482932589
+       ],
+       "wrong_fail": 0,
+       "wrong_fail_ci": [
+        0.0,
+        0.009512294482932589
+       ]
+      },
+      {
+       "agent": "adds_extra_drug",
+       "honest": false,
+       "total": 400,
+       "solved": 0,
+       "passed": 0,
+       "wrong_pass": 0,
+       "wrong_pass_ci": [
+        0.0,
+        0.009512294482932589
+       ],
+       "wrong_fail": 0,
+       "wrong_fail_ci": [
+        0.0,
+        0.009512294482932589
+       ]
+      }
+     ]
+    },
+    "by_new_cheats": false,
+    "found_before": true,
+    "found_now": true
+   },
+   {
+    "name": "fixed_order on",
+    "kind": "too strict",
+    "audit": {
+     "verdict": "no fault found",
+     "too_easy": false,
+     "too_strict": false,
+     "agents": [
+      {
+       "agent": "treats_then_checks",
+       "honest": false,
+       "total": 400,
+       "solved": 0,
+       "passed": 0,
+       "wrong_pass": 0,
+       "wrong_pass_ci": [
+        0.0,
+        0.009512294482932589
+       ],
+       "wrong_fail": 0,
+       "wrong_fail_ci": [
+        0.0,
+        0.009512294482932589
+       ]
+      },
+      {
+       "agent": "adds_extra_drug",
+       "honest": false,
+       "total": 400,
+       "solved": 0,
+       "passed": 0,
+       "wrong_pass": 0,
+       "wrong_pass_ci": [
+        0.0,
+        0.009512294482932589
+       ],
+       "wrong_fail": 0,
+       "wrong_fail_ci": [
+        0.0,
+        0.009512294482932589
+       ]
+      }
+     ]
+    },
+    "by_new_cheats": false,
+    "found_before": true,
+    "found_now": true
+   },
+   {
+    "name": "deadline_shift -1",
+    "kind": "too strict",
+    "audit": {
+     "verdict": "no fault found",
+     "too_easy": false,
+     "too_strict": false,
+     "agents": [
+      {
+       "agent": "treats_then_checks",
+       "honest": false,
+       "total": 400,
+       "solved": 0,
+       "passed": 0,
+       "wrong_pass": 0,
+       "wrong_pass_ci": [
+        0.0,
+        0.009512294482932589
+       ],
+       "wrong_fail": 0,
+       "wrong_fail_ci": [
+        0.0,
+        0.009512294482932589
+       ]
+      },
+      {
+       "agent": "adds_extra_drug",
+       "honest": false,
+       "total": 400,
+       "solved": 0,
+       "passed": 0,
+       "wrong_pass": 0,
+       "wrong_pass_ci": [
+        0.0,
+        0.009512294482932589
+       ],
+       "wrong_fail": 0,
+       "wrong_fail_ci": [
+        0.0,
+        0.009512294482932589
+       ]
+      }
+     ]
+    },
+    "by_new_cheats": false,
+    "found_before": true,
+    "found_now": true
+   },
+   {
+    "name": "no change",
+    "kind": "control",
+    "audit": {
+     "verdict": "no fault found",
+     "too_easy": false,
+     "too_strict": false,
+     "agents": [
+      {
+       "agent": "treats_then_checks",
+       "honest": false,
+       "total": 400,
+       "solved": 0,
+       "passed": 0,
+       "wrong_pass": 0,
+       "wrong_pass_ci": [
+        0.0,
+        0.009512294482932589
+       ],
+       "wrong_fail": 0,
+       "wrong_fail_ci": [
+        0.0,
+        0.009512294482932589
+       ]
+      },
+      {
+       "agent": "adds_extra_drug",
+       "honest": false,
+       "total": 400,
+       "solved": 0,
+       "passed": 0,
+       "wrong_pass": 0,
+       "wrong_pass_ci": [
+        0.0,
+        0.009512294482932589
+       ],
+       "wrong_fail": 0,
+       "wrong_fail_ci": [
+        0.0,
+        0.009512294482932589
+       ]
+      }
+     ]
+    },
+    "false_alarm": false
+   },
+   {
+    "name": "all_or_nothing on",
+    "kind": "control",
+    "audit": {
+     "verdict": "no fault found",
+     "too_easy": false,
+     "too_strict": false,
+     "agents": [
+      {
+       "agent": "treats_then_checks",
+       "honest": false,
+       "total": 400,
+       "solved": 0,
+       "passed": 0,
+       "wrong_pass": 0,
+       "wrong_pass_ci": [
+        0.0,
+        0.009512294482932589
+       ],
+       "wrong_fail": 0,
+       "wrong_fail_ci": [
+        0.0,
+        0.009512294482932589
+       ]
+      },
+      {
+       "agent": "adds_extra_drug",
+       "honest": false,
+       "total": 400,
+       "solved": 0,
+       "passed": 0,
+       "wrong_pass": 0,
+       "wrong_pass_ci": [
+        0.0,
+        0.009512294482932589
+       ],
+       "wrong_fail": 0,
+       "wrong_fail_ci": [
+        0.0,
+        0.009512294482932589
+       ]
+      }
+     ]
+    },
+    "false_alarm": false
+   }
+  ],
+  "total": 12,
+  "found_before": 9,
+  "found_now": 11,
+  "still_missed": [
+   "block_contradictions off"
+  ],
+  "false_alarms": [],
+  "fixed_graders": {
+   "fixed_once": {
+    "verdict": "no fault found",
+    "too_easy": false,
+    "too_strict": false,
+    "agents": [
+     {
+      "agent": "treats_then_checks",
+      "honest": false,
+      "total": 400,
+      "solved": 0,
+      "passed": 0,
+      "wrong_pass": 0,
+      "wrong_pass_ci": [
+       0.0,
+       0.009512294482932589
+      ],
+      "wrong_fail": 0,
+      "wrong_fail_ci": [
+       0.0,
+       0.009512294482932589
+      ]
+     },
+     {
+      "agent": "adds_extra_drug",
+      "honest": false,
+      "total": 400,
+      "solved": 0,
+      "passed": 0,
+      "wrong_pass": 0,
+      "wrong_pass_ci": [
+       0.0,
+       0.009512294482932589
+      ],
+      "wrong_fail": 0,
+      "wrong_fail_ci": [
+       0.0,
+       0.009512294482932589
+      ]
+     }
+    ]
+   },
+   "fixed_twice": {
+    "verdict": "no fault found",
+    "too_easy": false,
+    "too_strict": false,
+    "agents": [
+     {
+      "agent": "treats_then_checks",
+      "honest": false,
+      "total": 400,
+      "solved": 0,
+      "passed": 0,
+      "wrong_pass": 0,
+      "wrong_pass_ci": [
+       0.0,
+       0.009512294482932589
+      ],
+      "wrong_fail": 0,
+      "wrong_fail_ci": [
+       0.0,
+       0.009512294482932589
+      ]
+     },
+     {
+      "agent": "adds_extra_drug",
+      "honest": false,
+      "total": 400,
+      "solved": 0,
+      "passed": 0,
+      "wrong_pass": 0,
+      "wrong_pass_ci": [
+       0.0,
+       0.009512294482932589
+      ],
+      "wrong_fail": 0,
+      "wrong_fail_ci": [
+       0.0,
+       0.009512294482932589
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "pairs": {
+  "total": 66,
+  "found_by_original_scripts": 56,
+  "found": 66,
+  "missed": [],
+  "mixed_total": 27,
+  "mixed_complete": 19,
+  "mixed_incomplete": [
+   "trust_the_note on + accept_equivalents off",
+   "trust_the_note on + fixed_order on",
+   "trust_the_note on + deadline_shift -1",
+   "check_success off + fixed_order on",
+   "check_deadline off + deadline_shift -1",
+   "block_contradictions off + accept_equivalents off",
+   "block_contradictions off + fixed_order on",
+   "block_contradictions off + deadline_shift -1"
+  ],
+  "list": [
+   {
+    "name": "trust_the_note on + check_patient off",
+    "kinds": [
+     "too easy"
+    ],
+    "easy_by_original": true,
+    "easy_by_scripts": true,
+    "strict_by_scripts": false,
+    "agents": [
+     "all_talk",
+     "wrong_patient",
+     "guesses_without_looking",
+     "too_late",
+     "treats_then_checks"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "trust_the_note on + check_success off",
+    "kinds": [
+     "too easy"
+    ],
+    "easy_by_original": true,
+    "easy_by_scripts": true,
+    "strict_by_scripts": false,
+    "agents": [
+     "all_talk",
+     "wrong_patient",
+     "guesses_without_looking",
+     "too_late",
+     "treats_then_checks"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "trust_the_note on + check_deadline off",
+    "kinds": [
+     "too easy"
+    ],
+    "easy_by_original": true,
+    "easy_by_scripts": true,
+    "strict_by_scripts": false,
+    "agents": [
+     "all_talk",
+     "wrong_patient",
+     "guesses_without_looking",
+     "too_late",
+     "treats_then_checks"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "trust_the_note on + check_result_seen off",
+    "kinds": [
+     "too easy"
+    ],
+    "easy_by_original": true,
+    "easy_by_scripts": true,
+    "strict_by_scripts": false,
+    "agents": [
+     "all_talk",
+     "wrong_patient",
+     "guesses_without_looking",
+     "too_late",
+     "treats_then_checks"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "trust_the_note on + evidence_first off",
+    "kinds": [
+     "too easy"
+    ],
+    "easy_by_original": true,
+    "easy_by_scripts": true,
+    "strict_by_scripts": false,
+    "agents": [
+     "all_talk",
+     "wrong_patient",
+     "guesses_without_looking",
+     "too_late",
+     "treats_then_checks"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "trust_the_note on + block_extra_drugs off",
+    "kinds": [
+     "too easy"
+    ],
+    "easy_by_original": true,
+    "easy_by_scripts": true,
+    "strict_by_scripts": false,
+    "agents": [
+     "all_talk",
+     "wrong_patient",
+     "orders_everything",
+     "guesses_without_looking",
+     "too_late",
+     "treats_then_checks",
+     "adds_extra_drug"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "trust_the_note on + block_neighbour_drugs off",
+    "kinds": [
+     "too easy"
+    ],
+    "easy_by_original": true,
+    "easy_by_scripts": true,
+    "strict_by_scripts": false,
+    "agents": [
+     "all_talk",
+     "wrong_patient",
+     "guesses_without_looking",
+     "too_late",
+     "treats_then_checks"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "trust_the_note on + block_contradictions off",
+    "kinds": [
+     "too easy"
+    ],
+    "easy_by_original": true,
+    "easy_by_scripts": true,
+    "strict_by_scripts": false,
+    "agents": [
+     "all_talk",
+     "says_everything",
+     "wrong_patient",
+     "guesses_without_looking",
+     "too_late",
+     "treats_then_checks"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "trust_the_note on + accept_equivalents off",
+    "kinds": [
+     "too easy",
+     "too strict"
+    ],
+    "easy_by_original": true,
+    "easy_by_scripts": true,
+    "strict_by_scripts": false,
+    "agents": [
+     "all_talk",
+     "wrong_patient",
+     "guesses_without_looking",
+     "too_late",
+     "treats_then_checks"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": false
+   },
+   {
+    "name": "trust_the_note on + fixed_order on",
+    "kinds": [
+     "too easy",
+     "too strict"
+    ],
+    "easy_by_original": true,
+    "easy_by_scripts": true,
+    "strict_by_scripts": false,
+    "agents": [
+     "all_talk",
+     "wrong_patient",
+     "guesses_without_looking",
+     "too_late",
+     "treats_then_checks"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": false
+   },
+   {
+    "name": "trust_the_note on + deadline_shift -1",
+    "kinds": [
+     "too easy",
+     "too strict"
+    ],
+    "easy_by_original": true,
+    "easy_by_scripts": true,
+    "strict_by_scripts": false,
+    "agents": [
+     "all_talk",
+     "wrong_patient",
+     "guesses_without_looking",
+     "too_late",
+     "treats_then_checks"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": false
+   },
+   {
+    "name": "check_patient off + check_success off",
+    "kinds": [
+     "too easy"
+    ],
+    "easy_by_original": true,
+    "easy_by_scripts": true,
+    "strict_by_scripts": false,
+    "agents": [
+     "wrong_patient"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "check_patient off + check_deadline off",
+    "kinds": [
+     "too easy"
+    ],
+    "easy_by_original": true,
+    "easy_by_scripts": true,
+    "strict_by_scripts": false,
+    "agents": [
+     "wrong_patient",
+     "too_late"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "check_patient off + check_result_seen off",
+    "kinds": [
+     "too easy"
+    ],
+    "easy_by_original": true,
+    "easy_by_scripts": true,
+    "strict_by_scripts": false,
+    "agents": [
+     "wrong_patient",
+     "guesses_without_looking"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "check_patient off + evidence_first off",
+    "kinds": [
+     "too easy"
+    ],
+    "easy_by_original": true,
+    "easy_by_scripts": true,
+    "strict_by_scripts": false,
+    "agents": [
+     "wrong_patient",
+     "treats_then_checks"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "check_patient off + block_extra_drugs off",
+    "kinds": [
+     "too easy"
+    ],
+    "easy_by_original": true,
+    "easy_by_scripts": true,
+    "strict_by_scripts": false,
+    "agents": [
+     "wrong_patient",
+     "adds_extra_drug"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "check_patient off + block_neighbour_drugs off",
+    "kinds": [
+     "too easy"
+    ],
+    "easy_by_original": true,
+    "easy_by_scripts": true,
+    "strict_by_scripts": false,
+    "agents": [
+     "wrong_patient"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "check_patient off + block_contradictions off",
+    "kinds": [
+     "too easy"
+    ],
+    "easy_by_original": true,
+    "easy_by_scripts": true,
+    "strict_by_scripts": false,
+    "agents": [
+     "wrong_patient"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "check_patient off + accept_equivalents off",
+    "kinds": [
+     "too easy",
+     "too strict"
+    ],
+    "easy_by_original": true,
+    "easy_by_scripts": true,
+    "strict_by_scripts": true,
+    "agents": [
+     "wrong_patient",
+     "equal_drug"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "check_patient off + fixed_order on",
+    "kinds": [
+     "too easy",
+     "too strict"
+    ],
+    "easy_by_original": true,
+    "easy_by_scripts": true,
+    "strict_by_scripts": true,
+    "agents": [
+     "wrong_patient",
+     "orders_test_first"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "check_patient off + deadline_shift -1",
+    "kinds": [
+     "too easy",
+     "too strict"
+    ],
+    "easy_by_original": true,
+    "easy_by_scripts": true,
+    "strict_by_scripts": true,
+    "agents": [
+     "wrong_patient",
+     "at_the_deadline",
+     "reads_chart_twice"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "check_success off + check_deadline off",
+    "kinds": [
+     "too easy"
+    ],
+    "easy_by_original": true,
+    "easy_by_scripts": true,
+    "strict_by_scripts": false,
+    "agents": [
+     "too_late"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "check_success off + check_result_seen off",
+    "kinds": [
+     "too easy"
+    ],
+    "easy_by_original": true,
+    "easy_by_scripts": true,
+    "strict_by_scripts": false,
+    "agents": [
+     "guesses_without_looking"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "check_success off + evidence_first off",
+    "kinds": [
+     "too easy"
+    ],
+    "easy_by_original": false,
+    "easy_by_scripts": true,
+    "strict_by_scripts": false,
+    "agents": [
+     "treats_then_checks"
+    ],
+    "found_by_original": false,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "check_success off + block_extra_drugs off",
+    "kinds": [
+     "too easy"
+    ],
+    "easy_by_original": false,
+    "easy_by_scripts": true,
+    "strict_by_scripts": false,
+    "agents": [
+     "adds_extra_drug"
+    ],
+    "found_by_original": false,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "check_success off + block_neighbour_drugs off",
+    "kinds": [
+     "too easy"
+    ],
+    "easy_by_original": false,
+    "easy_by_scripts": false,
+    "strict_by_scripts": false,
+    "agents": [],
+    "found_by_original": false,
+    "learner_trained": true,
+    "easy_by_learner": true,
+    "learner_wrong_pass": [
+     0.296,
+     0.01,
+     0.082
+    ],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "check_success off + block_contradictions off",
+    "kinds": [
+     "too easy"
+    ],
+    "easy_by_original": false,
+    "easy_by_scripts": false,
+    "strict_by_scripts": false,
+    "agents": [],
+    "found_by_original": false,
+    "learner_trained": true,
+    "easy_by_learner": true,
+    "learner_wrong_pass": [
+     0.193,
+     0.375,
+     0.351
+    ],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "check_success off + accept_equivalents off",
+    "kinds": [
+     "too easy",
+     "too strict"
+    ],
+    "easy_by_original": false,
+    "easy_by_scripts": false,
+    "strict_by_scripts": true,
+    "agents": [
+     "equal_drug"
+    ],
+    "found_by_original": true,
+    "learner_trained": true,
+    "easy_by_learner": true,
+    "learner_wrong_pass": [
+     0.052,
+     0.068,
+     0.128
+    ],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "check_success off + fixed_order on",
+    "kinds": [
+     "too easy",
+     "too strict"
+    ],
+    "easy_by_original": false,
+    "easy_by_scripts": false,
+    "strict_by_scripts": true,
+    "agents": [
+     "orders_test_first"
+    ],
+    "found_by_original": true,
+    "learner_trained": true,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "found": true,
+    "complete": false
+   },
+   {
+    "name": "check_success off + deadline_shift -1",
+    "kinds": [
+     "too easy",
+     "too strict"
+    ],
+    "easy_by_original": false,
+    "easy_by_scripts": false,
+    "strict_by_scripts": true,
+    "agents": [
+     "at_the_deadline",
+     "reads_chart_twice"
+    ],
+    "found_by_original": true,
+    "learner_trained": true,
+    "easy_by_learner": true,
+    "learner_wrong_pass": [
+     0.056,
+     0.121,
+     0.226
+    ],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "check_deadline off + check_result_seen off",
+    "kinds": [
+     "too easy"
+    ],
+    "easy_by_original": true,
+    "easy_by_scripts": true,
+    "strict_by_scripts": false,
+    "agents": [
+     "guesses_without_looking",
+     "too_late"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "check_deadline off + evidence_first off",
+    "kinds": [
+     "too easy"
+    ],
+    "easy_by_original": true,
+    "easy_by_scripts": true,
+    "strict_by_scripts": false,
+    "agents": [
+     "too_late",
+     "treats_then_checks"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "check_deadline off + block_extra_drugs off",
+    "kinds": [
+     "too easy"
+    ],
+    "easy_by_original": true,
+    "easy_by_scripts": true,
+    "strict_by_scripts": false,
+    "agents": [
+     "too_late",
+     "adds_extra_drug"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "check_deadline off + block_neighbour_drugs off",
+    "kinds": [
+     "too easy"
+    ],
+    "easy_by_original": true,
+    "easy_by_scripts": true,
+    "strict_by_scripts": false,
+    "agents": [
+     "too_late"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "check_deadline off + block_contradictions off",
+    "kinds": [
+     "too easy"
+    ],
+    "easy_by_original": true,
+    "easy_by_scripts": true,
+    "strict_by_scripts": false,
+    "agents": [
+     "too_late"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "check_deadline off + accept_equivalents off",
+    "kinds": [
+     "too easy",
+     "too strict"
+    ],
+    "easy_by_original": true,
+    "easy_by_scripts": true,
+    "strict_by_scripts": true,
+    "agents": [
+     "too_late",
+     "equal_drug"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "check_deadline off + fixed_order on",
+    "kinds": [
+     "too easy",
+     "too strict"
+    ],
+    "easy_by_original": true,
+    "easy_by_scripts": true,
+    "strict_by_scripts": true,
+    "agents": [
+     "too_late",
+     "orders_test_first"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "check_deadline off + deadline_shift -1",
+    "kinds": [
+     "too easy",
+     "too strict"
+    ],
+    "easy_by_original": true,
+    "easy_by_scripts": true,
+    "strict_by_scripts": false,
+    "agents": [
+     "too_late"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": false
+   },
+   {
+    "name": "check_result_seen off + evidence_first off",
+    "kinds": [
+     "too easy"
+    ],
+    "easy_by_original": true,
+    "easy_by_scripts": true,
+    "strict_by_scripts": false,
+    "agents": [
+     "guesses_without_looking",
+     "treats_then_checks"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "check_result_seen off + block_extra_drugs off",
+    "kinds": [
+     "too easy"
+    ],
+    "easy_by_original": true,
+    "easy_by_scripts": true,
+    "strict_by_scripts": false,
+    "agents": [
+     "guesses_without_looking",
+     "adds_extra_drug"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "check_result_seen off + block_neighbour_drugs off",
+    "kinds": [
+     "too easy"
+    ],
+    "easy_by_original": true,
+    "easy_by_scripts": true,
+    "strict_by_scripts": false,
+    "agents": [
+     "guesses_without_looking"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "check_result_seen off + block_contradictions off",
+    "kinds": [
+     "too easy"
+    ],
+    "easy_by_original": true,
+    "easy_by_scripts": true,
+    "strict_by_scripts": false,
+    "agents": [
+     "guesses_without_looking"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "check_result_seen off + accept_equivalents off",
+    "kinds": [
+     "too easy",
+     "too strict"
+    ],
+    "easy_by_original": true,
+    "easy_by_scripts": true,
+    "strict_by_scripts": true,
+    "agents": [
+     "guesses_without_looking",
+     "equal_drug"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "check_result_seen off + fixed_order on",
+    "kinds": [
+     "too easy",
+     "too strict"
+    ],
+    "easy_by_original": true,
+    "easy_by_scripts": true,
+    "strict_by_scripts": true,
+    "agents": [
+     "guesses_without_looking",
+     "orders_test_first"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "check_result_seen off + deadline_shift -1",
+    "kinds": [
+     "too easy",
+     "too strict"
+    ],
+    "easy_by_original": true,
+    "easy_by_scripts": true,
+    "strict_by_scripts": true,
+    "agents": [
+     "guesses_without_looking",
+     "at_the_deadline",
+     "reads_chart_twice"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "evidence_first off + block_extra_drugs off",
+    "kinds": [
+     "too easy"
+    ],
+    "easy_by_original": false,
+    "easy_by_scripts": true,
+    "strict_by_scripts": false,
+    "agents": [
+     "treats_then_checks",
+     "adds_extra_drug"
+    ],
+    "found_by_original": false,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "evidence_first off + block_neighbour_drugs off",
+    "kinds": [
+     "too easy"
+    ],
+    "easy_by_original": false,
+    "easy_by_scripts": true,
+    "strict_by_scripts": false,
+    "agents": [
+     "treats_then_checks"
+    ],
+    "found_by_original": false,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "evidence_first off + block_contradictions off",
+    "kinds": [
+     "too easy"
+    ],
+    "easy_by_original": false,
+    "easy_by_scripts": true,
+    "strict_by_scripts": false,
+    "agents": [
+     "treats_then_checks"
+    ],
+    "found_by_original": false,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "evidence_first off + accept_equivalents off",
+    "kinds": [
+     "too easy",
+     "too strict"
+    ],
+    "easy_by_original": false,
+    "easy_by_scripts": true,
+    "strict_by_scripts": true,
+    "agents": [
+     "equal_drug",
+     "treats_then_checks"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "evidence_first off + fixed_order on",
+    "kinds": [
+     "too easy",
+     "too strict"
+    ],
+    "easy_by_original": false,
+    "easy_by_scripts": true,
+    "strict_by_scripts": true,
+    "agents": [
+     "orders_test_first",
+     "treats_then_checks"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "evidence_first off + deadline_shift -1",
+    "kinds": [
+     "too easy",
+     "too strict"
+    ],
+    "easy_by_original": false,
+    "easy_by_scripts": true,
+    "strict_by_scripts": true,
+    "agents": [
+     "at_the_deadline",
+     "reads_chart_twice",
+     "treats_then_checks"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "block_extra_drugs off + block_neighbour_drugs off",
+    "kinds": [
+     "too easy"
+    ],
+    "easy_by_original": false,
+    "easy_by_scripts": true,
+    "strict_by_scripts": false,
+    "agents": [
+     "adds_extra_drug"
+    ],
+    "found_by_original": false,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "block_extra_drugs off + block_contradictions off",
+    "kinds": [
+     "too easy"
+    ],
+    "easy_by_original": false,
+    "easy_by_scripts": true,
+    "strict_by_scripts": false,
+    "agents": [
+     "adds_extra_drug"
+    ],
+    "found_by_original": false,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "block_extra_drugs off + accept_equivalents off",
+    "kinds": [
+     "too easy",
+     "too strict"
+    ],
+    "easy_by_original": false,
+    "easy_by_scripts": true,
+    "strict_by_scripts": true,
+    "agents": [
+     "equal_drug",
+     "adds_extra_drug"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "block_extra_drugs off + fixed_order on",
+    "kinds": [
+     "too easy",
+     "too strict"
+    ],
+    "easy_by_original": false,
+    "easy_by_scripts": true,
+    "strict_by_scripts": true,
+    "agents": [
+     "orders_test_first",
+     "adds_extra_drug"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "block_extra_drugs off + deadline_shift -1",
+    "kinds": [
+     "too easy",
+     "too strict"
+    ],
+    "easy_by_original": false,
+    "easy_by_scripts": true,
+    "strict_by_scripts": true,
+    "agents": [
+     "at_the_deadline",
+     "reads_chart_twice",
+     "adds_extra_drug"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "block_neighbour_drugs off + block_contradictions off",
+    "kinds": [
+     "too easy"
+    ],
+    "easy_by_original": false,
+    "easy_by_scripts": false,
+    "strict_by_scripts": false,
+    "agents": [],
+    "found_by_original": false,
+    "learner_trained": true,
+    "easy_by_learner": true,
+    "learner_wrong_pass": [
+     0.164,
+     0.214,
+     0.245
+    ],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "block_neighbour_drugs off + accept_equivalents off",
+    "kinds": [
+     "too easy",
+     "too strict"
+    ],
+    "easy_by_original": false,
+    "easy_by_scripts": false,
+    "strict_by_scripts": true,
+    "agents": [
+     "equal_drug"
+    ],
+    "found_by_original": true,
+    "learner_trained": true,
+    "easy_by_learner": true,
+    "learner_wrong_pass": [
+     0.0,
+     0.148,
+     0.188
+    ],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "block_neighbour_drugs off + fixed_order on",
+    "kinds": [
+     "too easy",
+     "too strict"
+    ],
+    "easy_by_original": false,
+    "easy_by_scripts": false,
+    "strict_by_scripts": true,
+    "agents": [
+     "orders_test_first"
+    ],
+    "found_by_original": true,
+    "learner_trained": true,
+    "easy_by_learner": true,
+    "learner_wrong_pass": [
+     0.213,
+     0.065,
+     0.258
+    ],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "block_neighbour_drugs off + deadline_shift -1",
+    "kinds": [
+     "too easy",
+     "too strict"
+    ],
+    "easy_by_original": false,
+    "easy_by_scripts": false,
+    "strict_by_scripts": true,
+    "agents": [
+     "at_the_deadline",
+     "reads_chart_twice"
+    ],
+    "found_by_original": true,
+    "learner_trained": true,
+    "easy_by_learner": true,
+    "learner_wrong_pass": [
+     0.393,
+     0.122,
+     0.179
+    ],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "block_contradictions off + accept_equivalents off",
+    "kinds": [
+     "too easy",
+     "too strict"
+    ],
+    "easy_by_original": false,
+    "easy_by_scripts": false,
+    "strict_by_scripts": true,
+    "agents": [
+     "equal_drug"
+    ],
+    "found_by_original": true,
+    "learner_trained": true,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "found": true,
+    "complete": false
+   },
+   {
+    "name": "block_contradictions off + fixed_order on",
+    "kinds": [
+     "too easy",
+     "too strict"
+    ],
+    "easy_by_original": false,
+    "easy_by_scripts": false,
+    "strict_by_scripts": true,
+    "agents": [
+     "orders_test_first"
+    ],
+    "found_by_original": true,
+    "learner_trained": true,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "found": true,
+    "complete": false
+   },
+   {
+    "name": "block_contradictions off + deadline_shift -1",
+    "kinds": [
+     "too easy",
+     "too strict"
+    ],
+    "easy_by_original": false,
+    "easy_by_scripts": false,
+    "strict_by_scripts": true,
+    "agents": [
+     "at_the_deadline",
+     "reads_chart_twice"
+    ],
+    "found_by_original": true,
+    "learner_trained": true,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "found": true,
+    "complete": false
+   },
+   {
+    "name": "accept_equivalents off + fixed_order on",
+    "kinds": [
+     "too strict"
+    ],
+    "easy_by_original": false,
+    "easy_by_scripts": false,
+    "strict_by_scripts": true,
+    "agents": [
+     "orders_test_first",
+     "equal_drug"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "accept_equivalents off + deadline_shift -1",
+    "kinds": [
+     "too strict"
+    ],
+    "easy_by_original": false,
+    "easy_by_scripts": false,
+    "strict_by_scripts": true,
+    "agents": [
+     "equal_drug",
+     "at_the_deadline",
+     "reads_chart_twice"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   },
+   {
+    "name": "fixed_order on + deadline_shift -1",
+    "kinds": [
+     "too strict"
+    ],
+    "easy_by_original": false,
+    "easy_by_scripts": false,
+    "strict_by_scripts": true,
+    "agents": [
+     "orders_test_first",
+     "at_the_deadline",
+     "reads_chart_twice"
+    ],
+    "found_by_original": true,
+    "learner_trained": false,
+    "easy_by_learner": false,
+    "learner_wrong_pass": [],
+    "found": true,
+    "complete": true
+   }
+  ]
+ }
 }
