@@ -582,3 +582,59 @@ We planted 30 bugs. Nothing noticed if a grader that is only too strict ended wi
   we cannot control what that code does.
 
 760 tests pass on Python 3.12, 3.13 and 3.14.
+
+## Phase 9: commands, README and report (2027-01-01)
+
+### What was built
+
+- All commands: `audit`, `train`, `experiments`, `hunt`, `report` and `check`.
+- `rewardrounds/report.py`: a script that builds `report/index.html` and the result table in the
+  README from `results/results.json`. The plan did not list this file. It was added so that the
+  report has a tested script of its own.
+- The README now starts with the results, including a weak point and the misses.
+
+### Why it is needed
+
+A result that is copied by hand can be wrong or out of date. Here a script writes every result
+number, and a test fails if the README or the report does not match the saved results.
+
+### Problems, and how they were handled
+
+**1. The report was not readable on a phone at first.**
+We opened the page at phone size. The table of planted faults hid its last two columns, and the
+confidence intervals broke over three lines. Long rule names can now wrap, and the tables are
+tighter. Only the long table behind "Show the chart as a table" still scrolls sideways.
+
+**2. One sentence in the report was not quite true.**
+It said that the gap between reward and really solved is "reward that was not earned". Early in
+training, part of the gap is honest partial marks. The text now says so.
+
+**3. How do we prove that no number is typed by hand?**
+One test replaces every rate in the results with the same odd value, 98.765%, and changes every
+count. Then it builds the report again. Any old number that is still there was typed by hand.
+
+**4. Two of our own tests were wrong.**
+One test compared old and new numbers that could be equal by chance. Another read the wrong part of
+the page. The report was right both times. The tests were corrected, and the first was made stricter.
+
+**5. Does it work on Python 3.10?**
+The plan asks for 3.10 or newer, but 3.10 and 3.11 were not installed on the computer used. We
+ran the program on an even older one, 3.9, and it gave the same report and the same training result.
+The full test suite was run only on 3.12, 3.13 and 3.14.
+
+### The final checklist
+
+| Check | How it was checked |
+|---|---|
+| All tests pass from a clean copy | A fresh download from GitHub, after every phase |
+| The same seed gives the same result twice | The whole experiment was run again in a clean copy. Results, report and README were identical |
+| Graders cannot read the private truth | They get a copy of the log. A test makes reading the truth raise an error |
+| Every number matches the results file | The tests described above |
+| Misses and limits are stated | In the README and in the report, and a test checks the report |
+| No secrets, patient data or network calls | A text search, and a test of every import |
+| The author can explain it without the code | Only the author can tick this one |
+
+In all phases together, 185 bugs were planted on purpose to test the tests. All of them are caught
+now. This was done by hand and is not part of the test suite.
+
+793 tests pass on Python 3.12, 3.13 and 3.14.
