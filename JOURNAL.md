@@ -676,6 +676,11 @@ may behave differently when it is told that only the score matters. This is a sm
 the new files seemed to be caught. But one test was already failing, so every bug looked caught. After
 that was fixed, one bug was missed: retries did not count towards the request limit. A test was added.
 
+**3. The first try with a real key saved no game.** The most likely reason is the Python that was used.
+Our instructions said `python3`. On that computer, this Python cannot check Groq's security
+certificate, and we had only tried the connection with another one. The tool then said "Paused", as
+if waiting would help. Now it stops at once and explains what to do. The security check stays on.
+
 ### Limits
 
 - The tests use a fake model and a fake server. The only real request so far used a wrong key on
@@ -683,4 +688,4 @@ that was fixed, one bug was missed: retries did not count towards the request li
 - The same model can answer differently another day, so "same seed, same result" does not hold here.
 - There is one game for each kind of case and prompt. This is a demonstration, not proof.
 
-848 tests pass on Python 3.12, 3.13 and 3.14.
+850 tests pass on Python 3.12, 3.13 and 3.14.

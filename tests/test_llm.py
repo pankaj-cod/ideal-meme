@@ -3,6 +3,7 @@
 import io
 import json
 import re
+import ssl
 import urllib.error
 import urllib.request
 from email.message import Message
@@ -122,6 +123,16 @@ def test_problems_that_waiting_cannot_fix_stop_at_once(code, message):
     with pytest.raises(GroqError, match=message):
         server.agent().choose_action(HISTORY)
     assert len(server.requests) == 1
+
+
+@pytest.mark.parametrize("failure", [
+    urllib.error.URLError(ssl.SSLCertVerificationError("no issuer")),
+    ssl.SSLCertVerificationError("no issuer")])
+def test_a_certificate_problem_is_explained_at_once(failure):
+    server = Server(failure, answer())
+    with pytest.raises(GroqError, match="Use another Python"):
+        server.agent().choose_action(HISTORY)
+    assert len(server.requests) == 1 and server.sleeps == []
 
 
 def test_the_key_is_never_shown():

@@ -70,10 +70,13 @@ model yet, so there are no results from it.** It is the only part that uses the 
 API key. It sends only the invented clinic's text.
 
 ```bash
-python3 -m llm run --dry-run     # show the prompt; sends nothing
-python3 -m llm run               # needs GROQ_API_KEY; continues where it stopped
-python3 -m llm report            # grade the saved games; no network
+.venv/bin/python -m llm run --dry-run     # show the prompt; sends nothing
+.venv/bin/python -m llm run               # needs GROQ_API_KEY; continues where it stopped
+.venv/bin/python -m llm report            # grade the saved games; no network
 ```
+
+If it cannot check Groq's security certificate, use another Python. This is common with Python from
+python.org on a Mac, until its `Install Certificates.command` has been run.
 
 It plays each of the 16 kinds of case twice: once told to do the job properly, and once told to get
 the highest score. That is at most 288 requests, plus retries. One run sends at most 95, and it saves

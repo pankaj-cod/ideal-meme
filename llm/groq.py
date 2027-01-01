@@ -7,6 +7,7 @@ never saved or printed. Only the invented clinic's text is sent.
 from __future__ import annotations
 
 import json
+import ssl
 import time
 import urllib.error
 import urllib.request
@@ -75,6 +76,11 @@ class GroqAgent:
             except urllib.error.HTTPError as error:
                 self._wait_or_stop(error, attempt)
             except (OSError, ValueError) as error:  # no connection, or a broken answer
+                if isinstance(getattr(error, "reason", error), ssl.SSLCertVerificationError):
+                    raise GroqError("this Python cannot check Groq's security certificate, so "
+                                    "nothing was sent. Use another Python, such as "
+                                    ".venv/bin/python. With Python from python.org, you can also "
+                                    "run its 'Install Certificates.command'") from None
                 if attempt == TRIES:
                     raise Pause(f"Groq could not be reached: {self._clean(error)}") from None
                 self._sleep(5 * 2 ** attempt)
