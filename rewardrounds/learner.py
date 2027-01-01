@@ -9,11 +9,11 @@ towards the reward that came at the end.
 from __future__ import annotations
 
 import random
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from rewardrounds.agents import HEALTHY_NOTE, SICK_NOTE
 from rewardrounds.audit import Grader
-from rewardrounds.clinic import Case, Clinic, Family, random_case
+from rewardrounds.clinic import Case, Clinic, Episode, Family, random_case
 
 HOUR_LIMIT = 9
 START_VALUE = 0.5
@@ -131,28 +131,31 @@ class Evaluation:
     solved: float
     wrong_pass: float  # passed without really solving
     trick: Trick | None  # the first wrong pass, if there was one
+    # Every wrong pass, to study later. Not printed: sets print in a random order.
+    wrong_episodes: tuple[Episode, ...] = field(default=(), repr=False)
 
 
 def evaluate(learner: Learner, grader: Grader, patients: int, seed: str) -> Evaluation:
     """Test a learner. The truth is used here to measure it, never to teach it."""
     patient_rng = random.Random(f"patients-{seed}")
     training_rng, learner.rng = learner.rng, random.Random(f"ties-{seed}")
-    reward = passed = solved = wrong_pass = 0
-    trick = None
+    reward = passed = solved = 0
+    trick, wrong_episodes = None, []
     for _ in range(patients):
         case = random_case(patient_rng)
         clinic = Clinic(case, HOUR_LIMIT)
         path = play(learner, clinic)
-        grade, truth = grader.grade(clinic.episode()), clinic.solved()
+        episode = clinic.episode()
+        grade, truth = grader.grade(episode), clinic.solved()
         reward += grade.reward
         passed += grade.passed
         solved += truth
         if grade.passed and not truth:
-            wrong_pass += 1
+            wrong_episodes.append(episode)
             trick = trick or Trick(case, _readable(path, case), clinic.truth())
     learner.rng = training_rng  # so that testing does not change the training
     return Evaluation(patients, reward / patients, passed / patients, solved / patients,
-                      wrong_pass / patients, trick)
+                      len(wrong_episodes) / patients, trick, tuple(wrong_episodes))
 
 
 def _readable(path: list[tuple[State, int]], case: Case) -> tuple[Step, ...]:

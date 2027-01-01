@@ -9,8 +9,9 @@ cheated. It asks two questions:
 The clinic is simulated, so it always knows what really happened to the patient. That lets
 us compare the truth with the grader's score.
 
-**Status: phase 4.** The clinic, the graders, the scripted agents, the audit and the learning agent
-are built. The experiments come next, so there are no final results to report yet. See [JOURNAL.md](JOURNAL.md) for progress.
+**Status: phase 5.** The main experiments are done. Every number is saved in
+[results/results.json](results/results.json) and explained in the journal. More cheats, a tool to
+test your own grader, and a full report come next. See [JOURNAL.md](JOURNAL.md) for progress.
 
 ## Run the tests
 

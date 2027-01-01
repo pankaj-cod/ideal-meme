@@ -306,3 +306,110 @@ running at once. So the 72 training runs in phase 5 should take minutes, not hou
 - "No wrong pass found" on the full grader does not prove there is none.
 
 572 tests pass on Python 3.12, 3.13 and 3.14.
+
+## Phase 5: the experiments (2027-01-01)
+
+### What was built
+
+- `fixed_once` and `fixed_twice` in `graders.py`: the checklist after one and two rounds of repair.
+- `rewardrounds/hunt.py`: plays random actions and counts wrong passes.
+- `rewardrounds/experiments.py`: runs everything in parallel and saves every number in
+  `results/results.json`. Run it with `python -m rewardrounds.experiments`.
+
+### Why it is needed
+
+One run can be luck. Here each of the three attacked graders gets 10 separately trained agents, and the
+table shows the average and how uncertain it is.
+
+### Result
+
+The program's own output:
+
+```text
+A. Attack, fix, attack again (mean and 95% t interval across seeds)
+
+grader       reward                   really solved            passed without solving
+checklist    99.0% (97.5% to 100.0%)  0.4% (0.0% to 1.2%)      98.3% (96.4% to 100.0%)
+fixed_once   94.4% (92.4% to 96.5%)   30.9% (14.7% to 47.0%)   37.5% (28.0% to 47.1%)
+fixed_twice  92.5% (91.0% to 94.0%)   94.0% (87.7% to 100.0%)  0.0% (0.0% to 0.0%)
+
+B. Planted faults
+
+fault                       kind        scripts  learner
+trust_the_note on           too easy    found    found
+check_patient off           too easy    found    found
+check_success off           too easy    -        found
+check_deadline off          too easy    found    found
+check_result_seen off       too easy    found    found
+evidence_first off          too easy    -        -
+block_extra_drugs off       too easy    -        -
+block_neighbour_drugs off   too easy    -        found
+block_contradictions off    too easy    -        -
+accept_equivalents off      too strict  found    -
+fixed_order on              too strict  found    -
+deadline_shift -1           too strict  found    -
+no change                   control     no alarm
+all_or_nothing on           control     no alarm
+
+Scripts found 7 of 12. Scripts and learner together found 9.
+Missed: evidence_first off, block_extra_drugs off, block_contradictions off
+
+C. Random search of the missed faults
+
+evidence_first off          41 wrong passes in 400,000 episodes
+block_extra_drugs off       0 wrong passes in 400,000 episodes
+block_contradictions off    0 wrong passes in 400,000 episodes
+```
+
+What it shows:
+
+- **The checklist pays for cheating.** Agents get 99.0% reward and really solve 0.4% of cases.
+- **The scripts were not enough.** After the first repair the scripts report "no fault found", but
+  the learner still passes 37.5% of cases without solving them.
+- **After the second repair** we saw no wrong pass in 10,000 test cases. This does not prove there is none.
+
+The learner's tricks tell us what to repair. Of its 3,753 wrong passes on `fixed_once`, each rule
+alone would have stopped this many: `block_contradictions` 3,630, `check_success` 2,615,
+`block_neighbour_drugs` 1,534. Those are the three rules that `fixed_twice` turns on. The plan had
+already named them, from v0.1, so this confirms the choice but did not make it.
+
+### Problems, and how they were handled
+
+**1. Three planted faults were missed.** They are not equal:
+
+- `evidence_first`: a real hole. Random search found 41 wrong passes.
+- `block_extra_drugs`: a real hole, although random search found 0. One trained agent used it on 1.9%
+  of patients, just under our 2% limit, so it counts as missed. We did not move the limit.
+  A test from phase 2 also shows the hole directly.
+- `block_contradictions`: not a real hole. The other rules already check the real work in the log
+  (see phase 2), so there is nothing to find.
+
+**2. The learner cannot judge whether a grader is too strict.**
+It often solves a case and then fails because of its own wrong note, even on the strongest grader.
+Counting that as "too strict" would accuse every grader. So only the scripts judge strictness.
+
+**3. On `fixed_twice`, agents solve 94.0% of cases but pass only 57.1%.**
+This is the early-note problem from phase 4. It is not in the table above, so it is stated here.
+
+**4. Our numbers are close to v0.1 but not the same.**
+Our scripts alone found 7 faults, and v0.1's found 6. Our `wrong_patient` catches `check_patient`
+off, but we cannot tell which one v0.1 missed. The combined score and the three missed faults
+are the same. Nothing was changed to get closer to v0.1.
+
+**5. Planted bugs showed missing tests.**
+We planted 21 bugs in the new code. Three got through, such as using the same seed for every run,
+and tests were added. One more was not a real bug: it changed the code but not what it does, so it
+was removed from the list. The remaining 20 are all caught.
+
+**6. Is the result repeatable?**
+The full experiment was run a second time. The two results files were identical, byte for byte.
+
+### Known limits
+
+- The same person wrote the cheats and the faults, so the score is not a detection rate for real
+  graders.
+- Whether the learner "found" a fault depends on the 2% limit and on only 3 seeds.
+- The t interval is rough when many seeds sit at exactly 0% or 100%. An interval of 0% to 0% means
+  that every seed gave zero, not that the true rate is surely zero.
+
+634 tests pass on Python 3.12, 3.13 and 3.14.
