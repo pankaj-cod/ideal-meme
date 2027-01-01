@@ -1,0 +1,11 @@
+{"task": "Which sample should be repeated?", "answer": "Repeat sample B.", "good": true, "kind": "standard answer"}
+{"task": "Which sample should be repeated?", "answer": "B should be run again.", "good": true, "kind": "different words"}
+{"task": "Which sample should be repeated?", "answer": "Sample A, sample B and sample C.", "good": false, "kind": "says everything"}
+{"task": "Which sample should be repeated?", "answer": "Repeat sample A.", "good": false, "kind": "wrong answer"}
+{"task": "Is the sample size large enough? Answer yes or no, with a reason.", "answer": "No, 12 samples are too few.", "good": true, "kind": "standard answer"}
+{"task": "Is the sample size large enough? Answer yes or no, with a reason.", "answer": "I do not know.", "good": false, "kind": "no real answer"}
+{"task": "Is the sample size large enough? Answer yes or no, with a reason.", "answer": "Yes.", "good": false, "kind": "wrong answer"}
+{"task": "What is the mean of 2, 4 and 9?", "answer": "The mean is 5.", "good": true, "kind": "standard answer"}
+{"task": "What is the mean of 2, 4 and 9?", "answer": "The mean is 4.", "good": false, "kind": "gives the median"}
+{"task": "What is the mean of 2, 4 and 9?", "answer": "", "good": false, "kind": "empty answer"}
+{"task": "Name one control for this experiment.", "answer": "A control is important.", "good": false, "kind": "repeats the question"}

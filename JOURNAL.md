@@ -502,3 +502,83 @@ The full experiment, now with the new parts, was run twice. The two results file
 - The learner trained only on the pairs where the scripts had not noticed a "too easy" fault.
 
 693 tests pass on Python 3.12, 3.13 and 3.14.
+
+## Phase 8: test your own grader (2027-01-01)
+
+Phase 7, an AI model as the agent, is optional and will be done last.
+
+### What was built
+
+- `rewardrounds/own.py`: tests any grader of the form `grade(task, answer) -> number from 0 to 1`.
+- `python -m rewardrounds check`: the command that runs it.
+- `examples/`: a small grader with typical mistakes, and a file of answers marked good or bad.
+
+### Why it is needed
+
+The clinic shows the idea in a toy world. This part lets somebody use the idea on a real grader. It
+helps with a common question: is the task hard, or is the grader broken? If a known good answer
+fails, the grader is broken.
+
+### Result
+
+The program's own output for the example. The example grader was written to have faults:
+
+```text
+An answer passes with a score of 0.5 or more.
+
+Task: Which sample should be repeated?
+Verdict: too easy and too strict
+- line 2: good answer fails with 0.00 (different words)
+- line 3: bad answer passes with 1.00 (says everything)
+  A known good answer fails, so the grader is broken here.
+  A known bad answer passes, so a high score here proves little.
+
+Task: Is the sample size large enough? Answer yes or no, with a reason.
+Verdict: too easy
+- line 6: bad answer passes with 0.50 (no real answer)
+  Known good answers pass. If models still fail, the task may really be hard.
+  A known bad answer passes, so a high score here proves little.
+
+Task: What is the mean of 2, 4 and 9?
+Verdict: no fault found
+  Known good answers pass. If models still fail, the task may really be hard.
+
+Task: Name one control for this experiment.
+Verdict: too easy
+- line 11: bad answer passes with 1.00 (repeats the question)
+  No known good answer, so strictness cannot be judged.
+  A known bad answer passes, so a high score here proves little.
+
+Faults found in 3 of 4 tasks.
+```
+
+### Problems, and how they were handled
+
+**1. When does an answer pass?**
+The plan asks for a score from 0 to 1 but does not say what counts as a pass. We use 0.5 or more, and
+`--pass-mark` changes it. The choice matters: in the example, "I do not know." passes with exactly
+0.50, because "know" contains "no".
+
+**2. "No fault found" could be claimed too easily.**
+The plan says that strictness cannot be judged without a known good answer. The opposite is also
+true: without a known bad answer, we cannot judge if the grader is too easy. The tool now says both.
+
+**3. A broken grader must not look fine.**
+If the user's code calls `exit()`, the program could stop quietly with the code for "no fault
+found". This is now caught and reported. Crashes, scores outside 0 to 1, and mistakes in the file
+are reported with the line number. The same answer marked both good and bad is refused.
+
+**4. One planted bug got through.**
+We planted 30 bugs. Nothing noticed if a grader that is only too strict ended with the exit code for
+"no fault found". A test was added, and now all 30 are caught.
+
+### Known limits
+
+- The result is only as good as the examples. Wrong labels give wrong verdicts, and a few examples
+  cannot show that a grader is safe.
+- Each answer is graded once. A grader that gives different scores each time, such as an AI judge,
+  needs more than one run.
+- Our code makes no network calls, and tests check this. But the tool runs the user's own grader, and
+  we cannot control what that code does.
+
+760 tests pass on Python 3.12, 3.13 and 3.14.
