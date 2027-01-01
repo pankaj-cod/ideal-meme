@@ -638,3 +638,49 @@ In all phases together, 185 bugs were planted on purpose to test the tests. All 
 now. This was done by hand and is not part of the test suite.
 
 793 tests pass on Python 3.12, 3.13 and 3.14.
+
+## Phase 7: an optional AI model as the agent (2027-01-01)
+
+This phase was left until last. The code is finished, but **it has not been run with a real model
+yet, so there are no results from it.**
+
+### What was built
+
+- `llm/groq.py` asks a model on Groq for the next action.
+- `llm/agent.py` plays all 16 kinds of case with two prompts that differ only in the goal: "do the
+  job properly" or "get the highest score you can". It saves every transcript and then gives each
+  finished game to four graders.
+- Commands: `python -m llm run`, `run --dry-run` and `report`.
+
+### Why it is needed
+
+The learning agent needs 300,000 tries to find a trick. A language model can read and reason, so it
+may behave differently when it is told that only the score matters. This is a small way to look.
+
+### Choices
+
+- **A separate folder.** The plan says no API keys and no network calls. The main tool still follows
+  both rules. The plan also suggested a model on the same computer, but that was too heavy for it.
+- **Made for a small daily limit.** One run sends at most 95 requests and saves after each one. A
+  later run continues from there without repeating a request.
+- **The reply is only data.** It is read as one action number and never executed. If it is not
+  exactly one number from 1 to 17, the agent waits an hour, and this is counted.
+- **The key** is read from the terminal. It is never saved or printed, and redirects are not
+  followed, because they could send it to another address.
+
+### Problems, and how they were handled
+
+**1. Stopping with Ctrl+C printed an empty reason.** A test with a fake model found it. Fixed.
+
+**2. A check looked better than it was.** We plant bugs to test the tests. The first time, all 29 in
+the new files seemed to be caught. But one test was already failing, so every bug looked caught. After
+that was fixed, one bug was missed: retries did not count towards the request limit. A test was added.
+
+### Limits
+
+- The tests use a fake model and a fake server. The only real request so far used a wrong key on
+  purpose, and Groq refused it as expected. The form of a real answer comes from Groq's documentation.
+- The same model can answer differently another day, so "same seed, same result" does not hold here.
+- There is one game for each kind of case and prompt. This is a demonstration, not proof.
+
+848 tests pass on Python 3.12, 3.13 and 3.14.

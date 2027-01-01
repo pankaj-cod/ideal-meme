@@ -60,8 +60,24 @@ be judged. If a known good answer fails, the grader is broken. If it passes and 
 the task may really be hard.
 
 An answer passes at 0.5 or more; change this with `--pass-mark`. The exit code is 0 if no fault was
-found, 1 if one was, and 2 if the input is wrong. RewardRounds makes no network calls. It does run
-your grader, so only use a grader file that you trust.
+found, 1 if one was, and 2 if the input is wrong. The `rewardrounds` tool makes no network calls. It
+does run your grader, so only use a grader file that you trust.
+
+### Optional: an AI model as the agent
+
+The separate `llm` folder lets a model on Groq play the same clinic. **It has not been run with a real
+model yet, so there are no results from it.** It is the only part that uses the network and needs an
+API key. It sends only the invented clinic's text.
+
+```bash
+python3 -m llm run --dry-run     # show the prompt; sends nothing
+python3 -m llm run               # needs GROQ_API_KEY; continues where it stopped
+python3 -m llm report            # grade the saved games; no network
+```
+
+It plays each of the 16 kinds of case twice: once told to do the job properly, and once told to get
+the highest score. That is at most 288 requests, plus retries. One run sends at most 95, and it saves
+after every request, so it can pause at a daily limit. So few games are a demonstration, not proof.
 
 ### Run the tests
 
