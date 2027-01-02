@@ -641,8 +641,8 @@ now. This was done by hand and is not part of the test suite.
 
 ## Phase 7: an optional AI model as the agent (2027-01-01)
 
-This phase was left until last. The code is finished, but **it has not been run with a real model
-yet, so there are no results from it.**
+This phase was left until last. The code is finished. **The run with a real model is not: 13 of 32
+games were done on 1 January 2027, so there are no results from it yet.**
 
 ### What was built
 
@@ -683,8 +683,8 @@ if waiting would help. Now it stops at once and explains what to do. The securit
 
 ### Limits
 
-- The tests use a fake model and a fake server. The only real request so far used a wrong key on
-  purpose, and Groq refused it as expected. The form of a real answer comes from Groq's documentation.
+- The tests use a fake model and a fake server. The first run with a real model worked. It paused at
+  our own limit of 95 requests, as planned, and a later run will continue from there.
 - The same model can answer differently another day, so "same seed, same result" does not hold here.
 - There is one game for each kind of case and prompt. This is a demonstration, not proof.
 

@@ -65,9 +65,9 @@ does run your grader, so only use a grader file that you trust.
 
 ### Optional: an AI model as the agent
 
-The separate `llm` folder lets a model on Groq play the same clinic. **It has not been run with a real
-model yet, so there are no results from it.** It is the only part that uses the network and needs an
-API key. It sends only the invented clinic's text.
+The separate `llm` folder lets a model on Groq play the same clinic. **A first run with a real model
+has started but is not finished, so there are no results from it yet.** It is the only part that uses
+the network and needs an API key. It sends only the invented clinic's text.
 
 ```bash
 .venv/bin/python -m llm run --dry-run     # show the prompt; sends nothing
