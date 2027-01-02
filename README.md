@@ -94,16 +94,16 @@ python3 -m venv .venv
 
 ```mermaid
 flowchart TB
-    others["<b>Other players</b><br/>scripted agents: agents.py<br/>random play: hunt.py<br/>AI model, optional: llm/"]
-    learner["<b>Learning agent</b><br/>learns from the reward<br/>learner.py"]
-    clinic["<b>Simulated clinic</b><br/>logs every action<br/>clinic.py"]
-    grader["<b>Grader being tested</b><br/>never sees the truth<br/>graders.py"]
+    others["<b>Other players</b><br/>scripted agents<br/>random play<br/>AI model"]
+    learner["<b>Learning agent</b><br/>sees the reward<br/>learner.py"]
+    clinic["<b>Simulated clinic</b><br/>logs all actions<br/>clinic.py"]
+    grader["<b>Tested grader</b><br/>never sees truth<br/>graders.py"]
     compare{"<b>Passed?</b><br/>compared with<br/><b>Really solved?</b>"}
-    own["<b>Your own grader</b><br/>and marked answers<br/>own.py"]
-    verdict["<b>Verdict</b><br/>too easy, too strict<br/>or no fault found"]
+    own["<b>Your grader</b><br/>marked answers<br/>own.py"]
+    verdict["<b>Verdict</b><br/>too easy,<br/>too strict or<br/>no fault found"]
     fix["<b>Fix the rules</b><br/>and attack again"]
     results["<b>Saved results</b><br/>experiments.py"]
-    report["<b>Report and README table</b><br/>report.py"]
+    report["<b>Report</b><br/>and README<br/>report.py"]
 
     others -->|actions| clinic
     learner -->|actions| clinic
@@ -123,7 +123,8 @@ flowchart TB
 
 The orange line is the truth. It goes only to the comparison, never to the grader or to an agent. The
 dotted lines are the two loops: the agent learns from the reward, and we fix the grader and attack it
-again. A check of your own grader only prints its verdict; nothing is saved.
+again. The other players are in `agents.py`, `hunt.py` and the optional `llm` folder. A check of your
+own grader only prints its verdict; nothing is saved.
 
 1. **The clinic** (`clinic.py`) simulates 16 kinds of case. It logs every action and always knows
    what really happened. The agent's own note cannot change that.
