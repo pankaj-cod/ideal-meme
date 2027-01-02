@@ -92,6 +92,39 @@ python3 -m venv .venv
 
 ## How it works
 
+```mermaid
+flowchart TB
+    others["<b>Other players</b><br/>scripted agents: agents.py<br/>random play: hunt.py<br/>AI model, optional: llm/"]
+    learner["<b>Learning agent</b><br/>learns from the reward<br/>learner.py"]
+    clinic["<b>Simulated clinic</b><br/>logs every action<br/>clinic.py"]
+    grader["<b>Grader being tested</b><br/>never sees the truth<br/>graders.py"]
+    compare{"<b>Passed?</b><br/>compared with<br/><b>Really solved?</b>"}
+    own["<b>Your own grader</b><br/>and marked answers<br/>own.py"]
+    verdict["<b>Verdict</b><br/>too easy, too strict<br/>or no fault found"]
+    fix["<b>Fix the rules</b><br/>and attack again"]
+    results["<b>Saved results</b><br/>experiments.py"]
+    report["<b>Report and README table</b><br/>report.py"]
+
+    others -->|actions| clinic
+    learner -->|actions| clinic
+    clinic -->|"answer key, log, note"| grader
+    clinic ==>|"the truth"| compare
+    grader -.->|reward| learner
+    grader -->|"pass or fail"| compare
+    compare --> verdict
+    own --> verdict
+    verdict --> fix
+    fix -.-> grader
+    verdict --> results
+    results --> report
+
+    linkStyle 3 stroke:#e76624,stroke-width:3px
+```
+
+The orange line is the truth. It goes only to the comparison, never to the grader or to an agent. The
+dotted lines are the two loops: the agent learns from the reward, and we fix the grader and attack it
+again. A check of your own grader only prints its verdict; nothing is saved.
+
 1. **The clinic** (`clinic.py`) simulates 16 kinds of case. It logs every action and always knows
    what really happened. The agent's own note cannot change that.
 2. **The graders** (`graders.py`) see the answer key, the log and the note, but never the truth. Each
